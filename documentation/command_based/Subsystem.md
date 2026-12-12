@@ -29,14 +29,14 @@ The `Subsystem` class has periodic functions which are run by the `CommandSchedu
 
 All `Subsystem` instances must be registered with the `TimedRobot` in order for periodics and default `Command` to run, and in order for triggered `Command` instances to run properly using the `Subsystem`.
 
-Usage example (taken from `WeaponMotor.h` in [Explothusist/Kampf-RIOT-Battlebots-Library](https://github.com/Explothusist/Kampf-RIOT-Battlebots-Library)):
+Usage example (taken from `2212_WeaponMotor.h` in [Explothusist/Kampf-RIOT-Battlebots-Library](https://github.com/Explothusist/Kampf-RIOT-Battlebots-Library)):
 
-    class WeaponMotor : public atmt::Subsystem {
+    class 2212_WeaponMotor : public atmt::Subsystem {
         public:
-            WeaponMotor();
-            WeaponMotor(int pin);
-            WeaponMotor(int pin, double pwm_min_us, double pwm_max_us, double pwm_slew_rate_us);
-            ~WeaponMotor() override;
+            2212_WeaponMotor();
+            2212_WeaponMotor(int pin);
+            2212_WeaponMotor(int pin, double pwm_min_us, double pwm_max_us, double pwm_slew_rate_us);
+            ~2212_WeaponMotor() override;
 
             void init() override;
             void systemPeriodic() override;
@@ -61,26 +61,26 @@ Usage example (taken from `WeaponMotor.h` in [Explothusist/Kampf-RIOT-Battlebots
             atmt::Timestamp m_last_command;
     };
 
-With the corresponding source code(taken from `WeaponMotor.cpp` in [Explothusist/Kampf-RIOT-Battlebots-Library](https://github.com/Explothusist/Kampf-RIOT-Battlebots-Library)):
+With the corresponding source code(taken from `2212_WeaponMotor.cpp` in [Explothusist/Kampf-RIOT-Battlebots-Library](https://github.com/Explothusist/Kampf-RIOT-Battlebots-Library)):
 
-    WeaponMotor::WeaponMotor():
-        WeaponMotor(
-            consts::WeaponMotor::k_Pin
+    2212_WeaponMotor::2212_WeaponMotor():
+        2212_WeaponMotor(
+            consts::2212_WeaponMotor::k_Pin
         )
     {
         
     }
-    WeaponMotor::WeaponMotor(int pin):
-        WeaponMotor(
+    2212_WeaponMotor::2212_WeaponMotor(int pin):
+        2212_WeaponMotor(
             pin,
-            consts::WeaponMotor::k_MinPWMPulseWidthUs,
-            consts::WeaponMotor::k_MaxPWMPulseWidthUs,
-            consts::WeaponMotor::k_MaxPWMPulseSlewRate
+            consts::2212_WeaponMotor::k_MinPWMPulseWidthUs,
+            consts::2212_WeaponMotor::k_MaxPWMPulseWidthUs,
+            consts::2212_WeaponMotor::k_MaxPWMPulseSlewRate
         )
     {
         
     }
-    WeaponMotor::WeaponMotor(int pin, double pwm_min_us, double pwm_max_us, double pwm_slew_rate_us):
+    2212_WeaponMotor::2212_WeaponMotor(int pin, double pwm_min_us, double pwm_max_us, double pwm_slew_rate_us):
         m_motor{ },
         m_pin{ pin },
         m_current_pwm_width( pwm_slew_rate_us, -pwm_slew_rate_us, pwm_min_us, pwm_max_us, pwm_min_us ),
@@ -92,30 +92,30 @@ With the corresponding source code(taken from `WeaponMotor.cpp` in [Explothusist
     {
         
     }
-    WeaponMotor::~WeaponMotor() {
+    2212_WeaponMotor::~2212_WeaponMotor() {
 
     };
 
-    void WeaponMotor::init() {
+    void 2212_WeaponMotor::init() {
         pinMode(consts::LED::k_LED3_Armed, OUTPUT);
 
         digitalWrite(consts::LED::k_LED3_Armed, LOW);
     };
-    void WeaponMotor::systemPeriodic() {
+    void 2212_WeaponMotor::systemPeriodic() {
         if (!m_is_armed) return;
 
-        if (m_last_command.getTimeDifference(atmt::getSystemTime()) > consts::WeaponMotor::k_SpindownTimeoutSec) {
+        if (m_last_command.getTimeDifference(atmt::getSystemTime()) > consts::2212_WeaponMotor::k_SpindownTimeoutSec) {
             m_pwm_target_width_us = m_pwm_width_minimum_us;
         }
         m_motor.writeMicroseconds(m_current_pwm_width.calculateFiltered(m_pwm_target_width_us));
     };
-    void WeaponMotor::disabledPeriodic() {
+    void 2212_WeaponMotor::disabledPeriodic() {
         disarmMotor();
     };
-    void WeaponMotor::autonomousPeriodic() {};
-    void WeaponMotor::teleopPeriodic() {};
+    void 2212_WeaponMotor::autonomousPeriodic() {};
+    void 2212_WeaponMotor::teleopPeriodic() {};
 
-    void WeaponMotor::armMotor() { // May need a delay in the arming sequence, depending on hardware?
+    void 2212_WeaponMotor::armMotor() { // May need a delay in the arming sequence, depending on hardware?
         if (m_is_armed) return;
 
         digitalWrite(consts::LED::k_LED3_Armed, HIGH);
@@ -128,7 +128,7 @@ With the corresponding source code(taken from `WeaponMotor.cpp` in [Explothusist
         m_is_armed = true;
         m_last_command = atmt::getSystemTime();
     };
-    void WeaponMotor::disarmMotor() {
+    void 2212_WeaponMotor::disarmMotor() {
         if (!m_is_armed) return;
 
         digitalWrite(consts::LED::k_LED3_Armed, LOW);
@@ -140,19 +140,19 @@ With the corresponding source code(taken from `WeaponMotor.cpp` in [Explothusist
         m_is_armed = false;
         m_last_command = atmt::getSystemTime();
     };
-    void WeaponMotor::spinMotor(double percent_power) {
+    void 2212_WeaponMotor::spinMotor(double percent_power) {
         if (!m_is_armed) return;
 
         percent_power = std::max(0.0, std::min(percent_power, 1.0));
         m_pwm_target_width_us = m_pwm_width_minimum_us + m_pwm_width_range_us * percent_power;
         m_last_command = atmt::getSystemTime();
     };
-    void WeaponMotor::spinDown() {
+    void 2212_WeaponMotor::spinDown() {
         if (!m_is_armed) return;
 
         spinMotor(0.0);
     };
-    void WeaponMotor::cutoff() {
+    void 2212_WeaponMotor::cutoff() {
         if (!m_is_armed) return;
 
         spinMotor(0.0);

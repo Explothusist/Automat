@@ -37,7 +37,7 @@ Usage example (taken from `TimedRobot-Kampf-Starter-Esp32/src/commands/ArmWeapon
 
     class ArmWeaponCommand : public atmt::Command {
         public:
-            ArmWeaponCommand(kmpf::WeaponMotor* weapon); // Put subsystems as parameters
+            ArmWeaponCommand(kmpf::2212_WeaponMotor* weapon); // Put subsystems as parameters
             ArmWeaponCommand(ArmWeaponCommand& command); // Copy constructor
             ~ArmWeaponCommand();
             atmt::Command* cloneSelf() const override;
@@ -48,12 +48,12 @@ Usage example (taken from `TimedRobot-Kampf-Starter-Esp32/src/commands/ArmWeapon
             bool is_finished() override; // User-made
             
         private:
-            kmpf::WeaponMotor* m_weapon;
+            kmpf::2212_WeaponMotor* m_weapon;
     };
 
 With the corresponding source code (taken from `TimedRobot-Kampf-Starter-Esp32/src/commands/ArmWeaponCommand.cpp` in [Explothusist/Automat-Example-Code](https://github.com/Explothusist/Automat-Example-Code)):
 
-    ArmWeaponCommand::ArmWeaponCommand(kmpf::WeaponMotor* weapon):
+    ArmWeaponCommand::ArmWeaponCommand(kmpf::2212_WeaponMotor* weapon):
         atmt::Command(),
         m_weapon{ weapon }
     {
